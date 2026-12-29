@@ -1,98 +1,34 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-
-<title>Recommended Books</title>
-
-<style>
-
-body{
-font-family:Arial;
-background:#f2f2f2;
-padding:30px;
-}
-
-table{
-
-width:100%;
-border-collapse:collapse;
-
-}
-
-th,td{
-
-border:1px solid #ccc;
-padding:10px;
-text-align:left;
-
-}
-
-th{
-
-background:#007bff;
-color:white;
-
-}
-
-a{
-
-text-decoration:none;
-
-}
-
-</style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recommended books</title>
+<link rel="stylesheet" href="/static/style.css">
 </head>
-
 <body>
-
-<h2>Recommended Books</h2>
-
-{% if books %}
-
-<table>
-
-<tr>
-
-<th>Title</th>
-<th>Author</th>
-<th>Subject</th>
-<th>Level</th>
-<th>Rating</th>
-<th>Pages</th>
-<th>Language</th>
-<th>Description</th>
-
-</tr>
-
+<main>
+<h1>Recommended books</h1>
 {% for book in books %}
-
-<tr>
-
-<td>{{ book.Title }}</td>
-<td>{{ book.Author }}</td>
-<td>{{ book.Subject }}</td>
-<td>{{ book.Level }}</td>
-<td>{{ book.Rating }}</td>
-<td>{{ book.Pages }}</td>
-<td>{{ book.Language }}</td>
-<td>{{ book.Description }}</td>
-
-</tr>
-
-{% endfor %}
-
-</table>
-
+<article>
+<h3>{{ book.Title }}</h3>
+<p>{{ book.Author }}, {{ book.Subject }}, {{ book.Level }}. Rating {{ book.Rating }}, {{ book.Pages }} pages, {{ book.Language }}.</p>
+<p>{{ book.Description }}</p>
+<p><em>{{ book.reason }}</em></p>
+<button data-title="{{ book.Title }}" data-liked="1">Like</button>
+<button data-title="{{ book.Title }}" data-liked="0">Dislike</button>
+<a href="/similar/{{ book.Book_ID }}">Similar books</a>
+</article>
 {% else %}
-
-<h3>No matching books found.</h3>
-
-{% endif %}
-
-<br><br>
-
-<a href="/search">⬅ Search Again</a>
-
+<p>No matching books. Try another search.</p>
+{% endfor %}
+<p><a href="/search">Search again</a></p>
+<script>
+document.querySelectorAll("button[data-title]").forEach(b => b.onclick = async () => {
+  const r = await fetch("/feedback", {method: "POST", body: new URLSearchParams(b.dataset)});
+  if (r.ok) { b.textContent = "Saved"; b.disabled = true; }
+});
+</script>
+</main>
 </body>
 </html>

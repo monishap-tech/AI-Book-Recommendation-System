@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+<h1>Admin dashboard</h1>
+<p>Users: {{ total_users }} | Searches: {{ total_searches }} | Feedback: {{ total_feedback }}</p>
+<h3>Most liked</h3>
+<ul>{% for t, n in most_liked %}<li>{{ t }} ({{ n }})</li>{% endfor %}</ul>
+<h3>Top subjects</h3>
+<ul>{% for s, n in top_subjects %}<li>{{ s }} ({{ n }})</li>{% endfor %}</ul>
+<a href="/search">Back</a>
+</main>
+</body>
+</html>

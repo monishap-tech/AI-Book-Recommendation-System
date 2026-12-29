@@ -1,0 +1,9 @@
+body{font-family:Arial,sans-serif;background:#5d4037;color:#2d211d;margin:0;padding:24px}
+main{max-width:640px;margin:auto;background:#faf7f5;padding:28px;border-radius:12px}
+h1{color:#5d4037;text-align:center}
+input,select,textarea,button{width:100%;box-sizing:border-box;padding:12px;margin:6px 0 14px;font:inherit;border:1px solid #ccc;border-radius:8px}
+button{background:#5d4037;color:#fff;border:0;cursor:pointer}
+article{border-top:1px solid #ddd;padding:12px 0}
+article button{width:auto;padding:6px 14px;margin-right:6px}
+a{color:#5d4037}
+.error{color:#b00020}

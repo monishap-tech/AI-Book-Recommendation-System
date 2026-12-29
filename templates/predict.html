@@ -1,92 +1,29 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Book Recommendation</title>
-
-<style>
-
-body{
-font-family:Arial;
-background:#f2f2f2;
-}
-
-.container{
-width:450px;
-margin:60px auto;
-background:white;
-padding:30px;
-border-radius:10px;
-box-shadow:0 0 10px gray;
-}
-
-select{
-width:100%;
-padding:10px;
-margin:10px 0;
-}
-
-button{
-width:100%;
-padding:12px;
-background:blue;
-color:white;
-border:none;
-cursor:pointer;
-}
-
-</style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Book Recommendation</title>
+<link rel="stylesheet" href="/static/style.css">
 </head>
-
 <body>
-
-<div class="container">
-
-<h2 align="center">Book Recommendation</h2>
-
-<form action="/predict" method="POST">
-
-<label>Subject</label>
-
-<select name="subject" required>
-
-{% for s in subjects %}
-<option value="{{ s }}">{{ s }}</option>
-{% endfor %}
-
-</select>
-
-<label>Level</label>
-
-<select name="level" required>
-
-{% for l in levels %}
-<option value="{{ l }}">{{ l }}</option>
-{% endfor %}
-
-</select>
-
-<label>Language (Optional)</label>
-
-<select name="language">
-
-<option value="">All Languages</option>
-
-{% for lang in languages %}
-<option value="{{ lang }}">{{ lang }}</option>
-{% endfor %}
-
-</select>
-
-<button type="submit">Recommend Books</button>
-
+<main>
+<h1>AI Book Recommendation</h1>
+<form action="/smart_search" method="POST">
+<label>Describe what you want to read</label>
+<textarea name="query" placeholder="e.g. beginner friendly AI book with real projects" required></textarea>
+<button>Smart search</button>
 </form>
-
-<br>
-
-<a href="/logout">Logout</a>
-
-</div>
-
+<form action="/predict" method="POST">
+<label>Subject</label>
+<select name="subject">{% for s in subjects %}<option>{{ s }}</option>{% endfor %}</select>
+<label>Level</label>
+<select name="level">{% for l in levels %}<option>{{ l }}</option>{% endfor %}</select>
+<label>Language (optional)</label>
+<select name="language"><option value="">All languages</option>{% for l in languages %}<option>{{ l }}</option>{% endfor %}</select>
+<button>Recommend books</button>
+</form>
+<p><a href="/surprise">Surprise me</a> | <a href="/logout">Log out</a></p>
+</main>
 </body>
 </html>
