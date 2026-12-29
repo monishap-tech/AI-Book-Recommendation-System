@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Recommended Books</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f2f2f2;
+padding:30px;
+}
+
+table{
+
+width:100%;
+border-collapse:collapse;
+
+}
+
+th,td{
+
+border:1px solid #ccc;
+padding:10px;
+text-align:left;
+
+}
+
+th{
+
+background:#007bff;
+color:white;
+
+}
+
+a{
+
+text-decoration:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Recommended Books</h2>
+
+{% if books %}
+
+<table>
+
+<tr>
+
+<th>Title</th>
+<th>Author</th>
+<th>Subject</th>
+<th>Level</th>
+<th>Rating</th>
+<th>Pages</th>
+<th>Language</th>
+<th>Description</th>
+
+</tr>
+
+{% for book in books %}
+
+<tr>
+
+<td>{{ book.Title }}</td>
+<td>{{ book.Author }}</td>
+<td>{{ book.Subject }}</td>
+<td>{{ book.Level }}</td>
+<td>{{ book.Rating }}</td>
+<td>{{ book.Pages }}</td>
+<td>{{ book.Language }}</td>
+<td>{{ book.Description }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<h3>No matching books found.</h3>
+
+{% endif %}
+
+<br><br>
+
+<a href="/search">⬅ Search Again</a>
+
+</body>
+</html>
